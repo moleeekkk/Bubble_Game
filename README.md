@@ -1,7 +1,7 @@
-# 🎯 Bubble Game
+# 🎯 Bubble Pop — React Bubble Game
 
-A fun and fast-paced browser-based **Bubble Game** built using **HTML, CSS, and JavaScript**.  
-Test your speed and accuracy by clicking the correct bubbles before time runs out!
+A fast-paced, redesigned browser-based **Bubble Game** built with **React** and **Vite**.  
+Test your speed and reflexes by tapping the bubble matching the target **Hit** number before the 60-second timer runs out!
 
 ---
 
@@ -12,91 +12,106 @@ Test your speed and accuracy by clicking the correct bubbles before time runs ou
 
 ## 🎮 How to Play
 
-- A random **target number (Hit)** is displayed.
-- Multiple bubbles with numbers are generated.
-- Click the bubble that matches the **target number**.
-- ✅ Correct click → Score increases
-- ❌ Wrong click → Game Over
-- ⏱ You have **60 seconds** to score as much as possible!
+- A random target number (**Hit**, `0–9`) is shown in the HUD.
+- Click or tap the bubble on the board that matches the **Hit** number.
+- 🔊 **Bubble Click** → Plays `Bubble.mp3` whenever you tap a bubble.
+- ✅ **Correct tap** → Awards **+10** points, generates a fresh board, and updates the target number.
+- ❌ **Wrong tap** → Ends the game immediately and shows what you tapped vs. the expected target.
+- ⏱ **Time Over** → Plays `TimeOver.mp3` when the 60-second countdown reaches `0`.
+- 🔇 Use the **Sound Toggle** button in the top-right corner to mute or unmute audio anytime.
 
 ---
 
 ## ✨ Features
 
-- 🎯 Dynamic bubble generation
-- ⏱ 60-second countdown timer
-- 💯 Real-time score tracking
-- 🧠 Random target number (Hit system)
-- 🏆 High score tracking using **localStorage**
-- 🔁 Game Over & Restart functionality
-- ⚡ Fast and responsive gameplay
+- ⚛️ **Built with React 19 + Vite** using clean hooks and component state management.
+- 🖥️ **Simple Full-Screen UI** — Edge-to-edge layout (`100vw × 100dvh`) with a dynamic bubble grid that automatically fills the available screen space, plus a built-in **Fullscreen** toggle button.
+- 🔊 **Sound Effects** — Plays `Bubble.mp3` on bubble clicks and `TimeOver.mp3` when the timer expires, with a mute/unmute toggle.
+- 🏆 **High Score Persistence** via `localStorage` with a **New High Score!** badge.
+- 📱 **Responsive Layout** tuned for desktop, tablet, and mobile viewports (guaranteed target bubble presence and full timer reset on Play Again).
+- 🚀 **GitHub Pages Ready** via both `gh-pages` (`npm run deploy`) and an automated GitHub Actions workflow.
 
 ---
 
 ## 🛠️ Technologies Used
 
-- **HTML** – Structure of the game
-- **CSS** – Styling and layout
-- **JavaScript** – Game logic & interactivity
-- **DOM Manipulation** – Dynamic updates
-- **Event Handling** – Click events
+- **React 19** – UI & game state management
+- **Vite** – Fast dev server and production bundling
+- **CSS3** – Custom glassmorphic layout, animations, and responsive grid
+- **Lucide React** – Crisp HUD & modal icons
+- **HTML5 Audio API** – Sound effect playback (`Bubble.mp3` & `TimeOver.mp3`)
+- **GitHub Pages / GitHub Actions** – Automated static hosting
 
 ---
 
-## 🖼️ Screenshots
+## 💻 Local Development
 
-### ▶️ Start Screen
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-<img src="images/play-game.png" width="600">
+2. **Start development server**
+   ```bash
+   npm run dev
+   ```
 
-### 🎮 Gameplay
+3. **Build for production**
+   ```bash
+   npm run build
+   ```
 
-<img src="images/gameplay.png" width="600">
-
-### ❌ Game Over
-
-<img src="images/game-over.png" width="600">
+4. **Preview production build**
+   ```bash
+   npm run preview
+   ```
 
 ---
 
-## 🧩 Game Logic
+## 🌐 Deploying to GitHub Pages
 
-- Random bubbles (0–9) are generated dynamically.
-- A random "Hit" number is displayed.
-- When user clicks:
-  - If match → score increases by **10**
-  - If not → game ends
-- Timer runs for **60 seconds**
-- High score is stored using **localStorage**
+The project is pre-configured with `base: '/Bubble_Game/'` in `vite.config.js` and `"homepage": "https://moleeekkk.github.io/Bubble_Game"` in `package.json`.
+
+### Option 1: GitHub Actions (Automatic on push to `main`)
+1. Push your changes to the `main` branch.
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` will automatically build and deploy `dist/` to GitHub Pages.
+
+### Option 2: Manual Deploy with `gh-pages`
+```bash
+npm run deploy
+```
+Then set **Settings → Pages → Source** to **Deploy from a branch** (`gh-pages` branch).
 
 ---
 
 ## 📂 Project Structure
 
-```bash
-Bubble-Game/
-│── index.html
-│── style.css
-│── script.js
-│── README.md
-│
-└── images/
-    ├── play-game.png
-    ├── gameplay.png
-    └── game-over.png
+```text
+BUBBLE-GAME/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── src/
+│   ├── assets/
+│   │   ├── Bubble.mp3
+│   │   └── TimeOver.mp3
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+├── README.md
+└── vite.config.js
 ```
 
 ---
 
 👤 **moleeekkk**  
 GitHub: https://github.com/moleeekkk
-
----
-
-## 💡 Future Improvements
-
-- Add sound effects 🔊
-- Mobile optimization 📱
 
 ---
 

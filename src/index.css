@@ -1,0 +1,39 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f2419;
+  --bar: #163224;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #34d399;
+  --accent-hover: #2eb886;
+  --bubble: #245940;
+  --bubble-hover: #2f7353;
+  --text: #f3faf6;
+  --muted: #9ec0ae;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
